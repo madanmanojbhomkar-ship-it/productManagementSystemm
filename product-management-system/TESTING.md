@@ -1,0 +1,3 @@
+# Verification checklist
+Automated integration tests: `mvn test` (H2). Not executed during packaging because Maven/dependencies are unavailable.
+Manual tests on MySQL: add each sample category, verify generated distinct IDs; type/paste `Pen@#` and verify special characters are removed; reject price 0/-1/1.234 and quantity -1/1.5; accept quantity 0 and verify Out of Stock. Search by ID/name/category. Edit and delete a temporary product. Report minimum price 500 and reject -1; category Stationery; top stock limit 1 and reject 0; low stock includes zero. Clear Filters restores all. Refresh/restart to verify persistence. Verify desktop/mobile layout and Railway public URL after deployment. No live test result is claimed.

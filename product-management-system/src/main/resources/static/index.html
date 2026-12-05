@@ -1,0 +1,59 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Product Management System</title><link rel="stylesheet" href="/vendor/bootstrap.min.css"><link rel="stylesheet" href="/css/style.css?v=validation3"><style>
+/* Sidebar branding correction: overrides the existing dashboard stylesheet. */
+.sidebar .logo { display:flex; flex-direction:column; align-items:flex-start; gap:10px; padding-bottom:8px; text-decoration:none; height:auto; min-height:0; max-width:100%; white-space:normal; }
+.sidebar .logo .brand-mark { position:static; inset:auto; transform:none; margin:0; width:44px; height:44px; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+.sidebar .logo .brand-title { display:block; font-size:clamp(19px,1.5vw,25px); font-weight:800; line-height:1.22; color:#fff; white-space:normal; letter-spacing:-0.5px; max-width:100%; overflow-wrap:anywhere; }
+.sidebar .logo .brand-accent { color:#a694ff; }
+.sidebar .logo small { position:static; inset:auto; transform:none; display:block; font-size:11px; letter-spacing:1.5px; margin:2px 0 0; white-space:normal; }
+.sidebar nav { margin-top:20px; }
+@media (max-width: 760px) { .sidebar .logo { padding-bottom:0; } .sidebar .logo .brand-title { font-size:19px; } }
+</style>
+</head><body><aside class="sidebar"><a class="logo" href="#overview">
+    <span class="brand-mark">P</span>
+    <div class="brand-title">Product<br>Management<br><span class="brand-accent">System</span></div>
+    <small>GENERAL INVENTORY</small>
+</a><nav><button class="nav-item active" id="navDashboard"><span>⌂</span> Dashboard</button><button class="nav-item" id="navAdd"><span>⊕</span> Add Product</button><button class="nav-item" id="navReports"><span>▥</span> Reports</button><button class="nav-item" id="navLow"><span>△</span> Low Stock</button></nav><div class="stock-alert"><div class="alert-symbol">ϟ</div><strong>Low Stock Alert</strong><p id="alertCount">Checking inventory…</p><button class="dark-btn" id="reviewStock">Review Stock ↗</button></div></aside><main class="workspace"><header class="topbar"><div class="searchbox"><span>⌕</span><input id="searchProducts" aria-label="Search products" placeholder="Search by ID, name or category…"></div><div class="top-actions"><span id="stockPill" class="stock-pill">Inventory</span><button id="addBtn" class="dark-btn">＋ Add Product</button></div></header><div class="workspace-inner"><div id="alertBox" aria-live="polite"></div><div class="dashboard-grid"><div class="main-column"><section class="overview" id="overview"><div class="overview-copy"><small><span class="live-dot"></span> LIVE INVENTORY / OVERVIEW</small><h1 id="heroTitle">Your product inventory</h1><button class="dark-btn" id="viewReports">View Reports ↗</button></div><div class="metrics"><article class="metric"><small>01</small><strong>Total products</strong><b id="metricTotal">—</b><span class="metric-art"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 13l19-8 19 8v22l-19 8-19-8zM5 13l19 9 19-9M24 22v21"/></svg></span></article><article class="metric yellow"><small>02</small><strong>Low stock</strong><b id="metricLow">—</b><span class="metric-art"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><path d="M24 5 44 41H4z"/><path d="M24 17v11m0 5v2"/></svg></span></article><article class="metric purple"><small>03</small><strong>Total stock quantity</strong><b id="metricStock">—</b><span class="metric-art"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 39V25h8v14m4 0V17h8v22m4 0V7h8v32M5 39h39"/></svg></span></article><article class="metric"><small>04</small><strong>Total inventory value</strong><b id="metricValue">—</b></article></div></section><section id="reportsPanel" class="report-panel" hidden><div class="section-top"><h2>Reports &amp; filters</h2><button id="closeReports" class="subtle-btn">Close ×</button></div><div class="report-fields"><div><label for="minPrice">Minimum price (₹)</label><div class="input-group"><input id="minPrice" class="form-control" type="number" min="0" step="0.01" placeholder="500"><button id="priceReportBtn" class="dark-btn">Go</button></div></div><div><label for="categoryFilter">Category</label><div class="input-group"><select id="categoryFilter" class="form-select"><option value="">Select category</option><option>Electronics</option><option>Computer Accessories</option><option>Stationery</option><option>Furniture</option><option>Home Appliances</option><option>Clothing</option><option>Groceries</option><option>Sports</option><option>Books</option><option>Beauty and Personal Care</option><option>Toys</option><option>Others</option></select><button id="categoryReportBtn" class="dark-btn">Go</button></div></div><div><label for="topLimit">Top stock (limit)</label><div class="input-group"><input id="topLimit" class="form-control" type="number" min="1" max="100" value="5"><button id="topStockBtn" class="dark-btn">Go</button></div></div></div><button id="lowReportBtn" class="subtle-btn mt-3">Low Stock Report</button></section><section id="inventory"><div class="section-top inventory-heading"><div><small>Catalog inventory · <span id="totalProducts">0</span> shown</small><h2 id="reportTitle">All Products</h2></div><div class="inventory-tools"><div class="health"><div class="track"><i id="healthBar"></i></div><small id="healthText">—</small></div><select id="sortQuantity" class="form-select form-select-sm" aria-label="Sort by quantity"><option value="none">Sort: Default</option><option value="asc">Stock: Low to high</option><option value="desc">Stock: High to low</option></select><button id="refreshBtn" class="subtle-btn">Clear Filters</button></div></div><div class="table-responsive inventory-list"><table class="table align-middle inventory-table"><thead><tr><th>ID</th><th>Product Name</th><th>Category</th><th>Price (₹)</th><th>Quantity</th><th>Stock Status</th><th>Actions</th></tr></thead><tbody id="productTableBody" aria-live="polite"><tr><td colspan="7">Loading products…</td></tr></tbody></table></div></section></div><aside class="insights"><div class="section-top"><h2>Low Stock</h2><button id="seeLow" class="text-btn">See all</button></div><small>Critical · &lt; 10 units</small><div id="lowList" class="insight-list"></div><div class="section-top top-stock-heading"><h2>Top Stocked</h2><button id="seeTop" class="text-btn">See all</button></div><small>Highest quantity</small><div id="topList" class="insight-list"></div></aside></div><footer>Live MySQL inventory · Spring Boot REST API · Low-stock threshold: 10 units</footer></div></main><div class="modal fade" id="productModal" tabindex="-1" aria-labelledby="formTitle" aria-hidden="true"><div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h2 class="modal-title fs-4" id="formTitle">Add Product</h2><button class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div><div class="modal-body"><div id="formAlert" role="alert"></div><form class="row g-4" id="productForm">
+<div class="col-12"><label for="productId" class="form-label">Product ID</label><input id="productId" class="form-control" readonly placeholder="Automatically generated"/></div>
+<div class="col-12">
+<label class="form-label" for="productName">Product Name</label>
+<input class="form-control"
+       id="productName"
+       maxlength="100"
+       pattern="[A-Za-z ]+"
+       title="Only letters and spaces are allowed"
+       placeholder="Enter product name"
+       required>
+
+<div class="name-rule" id="nameRule" aria-live="polite">
+    Only letters and spaces are allowed.
+    No numbers or special characters.
+</div>
+<div class="col-md-4">
+<label class="form-label" for="category">Category</label>
+<select class="form-select" id="category" required=""><option value="">Select...</option><option>Electronics</option><option>Computer Accessories</option><option>Stationery</option><option>Furniture</option><option>Home Appliances</option><option>Clothing</option><option>Groceries</option><option>Sports</option><option>Books</option><option>Beauty and Personal Care</option><option>Toys</option><option>Others</option></select>
+</div>
+<div class="col-md-4">
+<label class="form-label" for="price">Price (₹)</label>
+<input class="form-control" id="price" max="99999999.99" min="0.01" required="" step="0.01" type="number"/>
+</div>
+<div class="col-md-4">
+<label class="form-label" for="quantity">Quantity</label>
+<input class="form-control" id="quantity" value="0" inputmode="numeric" aria-describedby="quantityRule" max="2147483647" min="0" required="" step="1" type="number"/>
+<div class="name-rule" id="quantityRule" aria-live="polite">Minimum quantity: 0. Whole numbers only.</div>
+</div>
+
+</form></div><div class="modal-footer"><button id="cancelEditBtn" class="btn btn-secondary" data-bs-dismiss="modal" type="button">Cancel</button><button id="saveBtn" class="btn btn-primary" type="submit" form="productForm">Save Product</button></div></div></div></div><div aria-hidden="true" class="modal fade" id="deleteModal" tabindex="-1">
+<div class="modal-dialog modal-dialog-centered">
+<div class="modal-content">
+<div class="modal-header">
+<h5 class="modal-title">Confirm Delete</h5>
+<button aria-label="Close" class="btn-close" data-bs-dismiss="modal" type="button"></button>
+</div>
+<div class="modal-body">Are you sure you want to delete <strong id="deleteProductName"></strong>?</div>
+<div class="modal-footer">
+<button class="btn btn-secondary" data-bs-dismiss="modal" type="button">Cancel</button>
+<button class="btn btn-danger" id="confirmDeleteBtn" type="button">Delete</button>
+</div>
+</div>
+</div>
+</div><script src="/vendor/bootstrap.bundle.min.js"></script><script src="/js/app.js?v=validation3"></script></body></html>
